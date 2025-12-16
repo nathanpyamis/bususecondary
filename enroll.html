@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enroll at Busu Secondary School</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">BS</div>
+      <div class="brand-text">
+        <span class="brand-title">Busu Secondary School</span>
+        <span class="brand-tagline">Lae, Morobe Province</span>
+      </div>
+    </a>
+  </div>
+</header>
+
+<section class="hero" style="padding: 2.5rem 0;">
+  <div class="container">
+    <h1>Enrollment Application</h1>
+    <p>Apply for Grades 9–11 for the upcoming academic year.</p>
+  </div>
+</section>
+
+<section class="container" style="padding: 2rem 0;">
+  <div class="form-wrapper" style="max-width: 720px; margin: auto; background: #fff; padding: 2rem; border-radius: 12px; box-shadow: var(--shadow-soft);">
+
+    <h2>Student Information</h2>
+
+    <!-- Django form block -->
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Submit Application</button>
+    </form>
+
+  </div>
+
+  <div style="max-width: 720px; margin: 2rem auto;">
+    <h3>Requirements</h3>
+    <ul>
+      <li>Recent passport-size photo</li>
+      <li>Grade 8 or Grade 10 certificate</li>
+      <li>Birth certificate</li>
+      <li>Parent/guardian contact details</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

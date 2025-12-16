@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portal – Busu Secondary School</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">BS</div>
+      <div class="brand-text">
+        <span class="brand-title">Busu Secondary School</span>
+        <span class="brand-tagline">Lae, Morobe Province</span>
+      </div>
+    </a>
+  </div>
+</header>
+
+<section class="hero" style="padding: 2.5rem 0;">
+  <div class="container">
+    <h1>Student Portal</h1>
+    <p>Access your profile, report cards, and announcements.</p>
+  </div>
+</section>
+
+<section class="container" style="padding: 2rem 0;">
+
+  <!-- LOGIN FORM (if user not authenticated) -->
+  {% if not user.is_authenticated %}
+  <div style="max-width: 420px; margin: auto; background: #fff; padding: 2rem; border-radius: 12px; box-shadow: var(--shadow-soft);">
+    <h2>Login</h2>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+  </div>
+  {% endif %}
+
+  <!-- DASHBOARD (if user logged in) -->
+  {% if user.is_authenticated %}
+  <div class="dashboard" style="display: grid; grid-template-columns: 1fr 3fr; gap: 1.5rem;">
+
+    <!-- Sidebar -->
+    <aside style="background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-soft);">
+      <h3>Menu</h3>
+      <ul>
+        <li><a href="#">My Profile</a></li>
+        <li><a href="#">Report Cards</a></li>
+        <li><a href="#">Announcements</a></li>
+        <li><a href="/logout/">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <main style="background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-soft);">
+      <h2>My Report Cards</h2>
+
+      <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+        <thead>
+          <tr style="background: var(--color-accent);">
+            <th style="padding: 0.75rem; text-align: left;">Term</th>
+            <th style="padding: 0.75rem; text-align: left;">Year</th>
+            <th style="padding: 0.75rem; text-align: left;">Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for report in reports %}
+          <tr>
+            <td style="padding: 0.75rem;">{{ report.term }}</td>
+            <td style="padding: 0.75rem;">{{ report.year }}</td>
+            <td style="padding: 0.75rem;">
+              <a href="{{ report.file.url }}" class="btn btn-outline">Download</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3" style="padding: 1rem; text-align: center;">No report cards available.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </main>
+
+  </div>
+  {% endif %}
+
+</section>
+
+</body>
+</html>
